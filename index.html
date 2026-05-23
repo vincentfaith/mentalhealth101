@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindSpace — Interactive Assessment</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: var(--bg-image);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+        
+        /* MOD SIANG (Light Mode) */
+        html.light body {
+            --bg-image: linear-gradient(rgba(251, 251, 250, 0.85), rgba(251, 251, 250, 0.85)), url('backgroundimage1.jpeg');
+            background-color: #FBFBFA;
+        }
+        
+        /* MOD MALAM (Dark Mode) */
+        html.dark body {
+            --bg-image: linear-gradient(rgba(23, 23, 23, 0.82), rgba(23, 23, 23, 0.82)), url('backgroundimage2.jpeg');
+            background-color: #171717;
+        }
+
+        .serif-title {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        /* Custom smooth transition */
+        .fade-in {
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-neutral-800 dark:text-neutral-200 antialiased min-h-screen flex flex-col justify-between transition-colors duration-500">
+
+    <header class="p-8 flex justify-between items-center max-w-6xl w-full mx-auto text-xs tracking-widest uppercase font-medium">
+        <span class="text-neutral-400 dark:text-neutral-500">MINDSPACE / DIAGNOSTIC TOOL</span>
+        
+        <button onclick="toggleTheme()" class="border border-neutral-300 dark:border-neutral-700 px-4 py-1.5 rounded-full hover:bg-neutral-900 hover:text-white dark:hover:bg-white dark:hover:text-neutral-900 transition-all duration-300 normal-case tracking-normal cursor-pointer text-neutral-600 dark:text-neutral-400">
+            <span id="theme-btn-text">🌙 Dark Mode</span>
+        </button>
+    </header>
+
+    <main class="max-w-2xl w-full mx-auto px-6 py-12 flex-grow flex items-center justify-center relative z-10">
+        <div class="w-full">
+            
+            <div id="step-1" class="fade-in space-y-12">
+                <div class="text-center space-y-4">
+                    <h1 class="serif-title text-5xl font-light tracking-wide text-neutral-900 dark:text-neutral-100">Detect Your Issue</h1>
+                    <p class="text-sm text-neutral-500 dark:text-neutral-400 max-w-sm mx-auto font-light leading-relaxed">Take a moment to identify and understand the core challenges you are currently facing.</p>
+                </div>
+
+                <div id="start-btn-container" class="text-center">
+                    <button onclick="revealForm()" class="serif-title text-xl border border-neutral-300 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200 px-10 py-3 hover:bg-neutral-900 hover:text-white hover:border-neutral-900 dark:hover:bg-white dark:hover:text-neutral-900 dark:hover:border-white transition-all duration-300 tracking-wider font-light cursor-pointer">
+                        Start Assessment
+                    </button>
+                </div>
+
+                <div id="user-form" class="hidden space-y-8 pt-6 border-t border-neutral-200 dark:border-neutral-800">
+                    <h2 class="serif-title text-2xl font-light text-neutral-700 dark:text-neutral-300 tracking-wide mb-6">Personal Details</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="flex flex-col space-y-2">
+                            <label class="text-xs uppercase tracking-wider text-neutral-400 dark:text-neutral-500">Full Name</label>
+                            <input type="text" id="input-name" class="border-b border-neutral-300 dark:border-neutral-700 py-2 focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-100 transition-colors bg-transparent font-light text-sm text-neutral-800 dark:text-neutral-200 placeholder-neutral-400 dark:placeholder-neutral-500" placeholder="e.g. Vincent Ramos">
+                        </div>
+                        <div class="flex flex-col space-y-2">
+                            <label class="text-xs uppercase tracking-wider text-neutral-400 dark:text-neutral-500">Phone Number</label>
+                            <input type="tel" id="input-phone" class="border-b border-neutral-300 dark:border-neutral-700 py-2 focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-100 transition-colors bg-transparent font-light text-sm text-neutral-800 dark:text-neutral-200 placeholder-neutral-400 dark:placeholder-neutral-500" placeholder="e.g. +60 1234567">
+                        </div>
+                        <div class="flex flex-col space-y-2">
+                            <label class="text-xs uppercase tracking-wider text-neutral-400 dark:text-neutral-500">Gender</label>
+                            <select id="input-gender" class="border-b border-neutral-300 dark:border-neutral-700 py-2 focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-100 transition-colors bg-transparent font-light text-sm text-neutral-800 dark:text-neutral-200">
+                                <option value="" disabled selected class="bg-white dark:bg-neutral-900 text-neutral-400 dark:text-neutral-500">Select gender</option>
+                                <option value="Male" class="bg-white dark:bg-neutral-900 text-neutral-800 dark:text-neutral-200">Male</option>
+                                <option value="Female" class="bg-white dark:bg-neutral-900 text-neutral-800 dark:text-neutral-200">Female</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-col space-y-2">
+                            <label class="text-xs uppercase tracking-wider text-neutral-400 dark:text-neutral-500">Email Address</label>
+                            <input type="email" id="input-email" class="border-b border-neutral-300 dark:border-neutral-700 py-2 focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-100 transition-colors bg-transparent font-light text-sm text-neutral-800 dark:text-neutral-200 placeholder-neutral-400 dark:placeholder-neutral-500" placeholder="name@domain.com">
+                        </div>
+                    </div>
+
+                    <div class="pt-6 flex justify-end">
+                        <button onclick="goToStep2()" class="flex items-center space-x-2 text-sm uppercase tracking-widest text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors font-medium cursor-pointer">
+                            <span>Next Step</span>
+                            <span>&rarr;</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="step-2" class="hidden fade-in space-y-10">
+                <div class="space-y-2">
+                    <h2 class="serif-title text-3xl font-light tracking-wide text-neutral-900 dark:text-neutral-100">Identify Main Issue</h2>
+                    <p class="text-xs text-neutral-400 dark:text-neutral-500 uppercase tracking-wider font-light">Select the primary area affecting your well-being</p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <button onclick="selectCategory('academic')" id="btn-academic" class="category-btn border border-neutral-200 dark:border-neutral-800 p-4 text-center hover:border-neutral-900 dark:hover:border-neutral-400 transition-all bg-white/80 dark:bg-neutral-900/80 text-neutral-800 dark:text-neutral-200 backdrop-blur-xs cursor-pointer">
+                        <span class="serif-title block text-lg font-light">Academic</span>
+                    </button>
+                    <button onclick="selectCategory('financial')" id="btn-financial" class="category-btn border border-neutral-200 dark:border-neutral-800 p-4 text-center hover:border-neutral-900 dark:hover:border-neutral-400 transition-all bg-white/80 dark:bg-neutral-900/80 text-neutral-800 dark:text-neutral-200 backdrop-blur-xs cursor-pointer">
+                        <span class="serif-title block text-lg font-light">Financial</span>
+                    </button>
+                    <button onclick="selectCategory('interpersonal')" id="btn-interpersonal" class="category-btn border border-neutral-200 dark:border-neutral-800 p-4 text-center hover:border-neutral-900 dark:hover:border-neutral-400 transition-all bg-white/80 dark:bg-neutral-900/80 text-neutral-800 dark:text-neutral-200 backdrop-blur-xs cursor-pointer">
+                        <span class="serif-title block text-lg font-light">Interpersonal</span>
+                    </button>
+                    <button onclick="selectCategory('intrapersonal')" id="btn-intrapersonal" class="category-btn border border-neutral-200 dark:border-neutral-800 p-4 text-center hover:border-neutral-900 dark:hover:border-neutral-400 transition-all bg-white/80 dark:bg-neutral-900/80 text-neutral-800 dark:text-neutral-200 backdrop-blur-xs cursor-pointer">
+                        <span class="serif-title block text-lg font-light">Intrapersonal</span>
+                    </button>
+                </div>
+
+                <div id="sub-issues-container" class="hidden pt-8 border-t border-neutral-200 dark:border-neutral-800 space-y-6 fade-in">
+                    <h3 class="serif-title text-2xl font-light text-neutral-700 dark:text-neutral-300 capitalize tracking-wide" id="sub-issue-title">Specific Issues</h3>
+                    
+                    <div id="checkbox-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+                    <div class="flex flex-col space-y-2 pt-4">
+                        <label class="text-xs uppercase tracking-wider text-neutral-400 dark:text-neutral-500">Other Specific Issue (Optional)</label>
+                        <input type="text" id="custom-issue-input" class="border-b border-neutral-300 dark:border-neutral-700 py-2 focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-100 transition-colors bg-transparent font-light text-sm text-neutral-800 dark:text-neutral-200 placeholder-neutral-400 dark:placeholder-neutral-500" placeholder="Describe briefly if it's not listed above...">
+                    </div>
+                </div>
+
+                <div class="pt-6 flex justify-between items-center">
+                    <button onclick="goToStep1()" class="text-sm uppercase tracking-widest text-neutral-400 dark:text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors font-medium cursor-pointer">
+                        &larr; Back
+                    </button>
+                    <button onclick="submitAssessment()" id="submit-btn" class="hidden serif-title text-lg border border-neutral-900 dark:border-neutral-100 bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 px-8 py-2.5 hover:bg-transparent dark:hover:bg-transparent hover:text-neutral-900 dark:hover:text-neutral-100 transition-all duration-300 font-light tracking-wide cursor-pointer">
+                        Submit Result
+                    </button>
+                </div>
+            </div>
+
+            <div id="step-3" class="hidden fade-in space-y-10">
+                <div class="text-center space-y-2 pb-6 border-b border-neutral-200 dark:border-neutral-800">
+                    <h2 class="serif-title text-4xl font-light tracking-wide text-neutral-900 dark:text-neutral-100">Assessment Summary</h2>
+                    <p class="text-xs text-neutral-400 dark:text-neutral-500 uppercase tracking-wider">Here is your structured overview</p>
+                </div>
+
+                <div class="bg-white/90 dark:bg-neutral-900/90 border border-neutral-200 dark:border-neutral-800 p-8 space-y-6 shadow-xs backdrop-blur-xs">
+                    <div class="grid grid-cols-2 gap-y-4 text-sm pb-4 border-b border-neutral-100 dark:border-neutral-800">
+                        <div>
+                            <p class="text-xs uppercase tracking-wider text-neutral-400 dark:text-neutral-500 mb-0.5">Name</p>
+                            <p class="font-medium text-neutral-800 dark:text-neutral-200" id="result-name">-</p>
+                        </div>
+                        <div>
+                            <p class="text-xs uppercase tracking-wider text-neutral-400 dark:text-neutral-500 mb-0.5">Primary Domain</p>
+                            <p class="font-medium text-neutral-800 dark:text-neutral-200 capitalize" id="result-category">-</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <p class="text-xs uppercase tracking-wider text-neutral-400 dark:text-neutral-500">Identified Key Issues:</p>
+                        <ul id="result-issues-list" class="space-y-2.5 text-sm font-light text-neutral-600 dark:text-neutral-400 list-disc pl-4"></ul>
+                    </div>
+                </div>
+
+                <div class="text-center pt-4">
+                    <button onclick="resetAssessment()" class="text-xs uppercase tracking-widest text-neutral-400 dark:text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors font-medium border-b border-neutral-300 dark:border-neutral-700 hover:border-neutral-900 dark:hover:border-neutral-100 pb-1 cursor-pointer">
+                        Start New Assessment
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="p-8 text-center text-xs text-neutral-400 dark:text-neutral-500 font-light relative z-10">
+        &copy; 2026 CodexVIII. Designed with intentional simplicity.
+    </footer>
+
+    <script>
+        const issueDatabase = {
+            academic: [
+                "Overwhelming workload and assignment deadlines",
+                "Lack of motivation or loss of interest in studies",
+                "Difficulty concentrating during lectures",
+                "High anxiety regarding examinations or grades",
+                "Poor time management and procrastination"
+            ],
+            financial: [
+                "Inability to meet basic monthly living costs",
+                "Stress due to outstanding tuition fees or loans",
+                "Lack of alternative financial support or part-time income",
+                "Difficulty managing daily or weekly personal budgets",
+                "Anxiety concerning future financial stability"
+            ],
+            interpersonal: [
+                "Strained relationships or conflicts with family members",
+                "Difficulty forming meaningful connections or friendships",
+                "Experiencing peer pressure or social isolation",
+                "Misunderstandings or arguments with close peers",
+                "Feeling unsupported by the surrounding social circle"
+            ],
+            intrapersonal: [
+                "Frequent feelings of low self-worth or insecurity",
+                "Difficulty managing high levels of daily stress",
+                "Persistent negative thoughts or emotional exhaustion",
+                "Inability to identify personal goals or direction",
+                "Overthinking and constant internal anxiety"
+            ]
+        };
+
+        let currentCategory = "";
+        let userData = { name: "", phone: "", gender: "", email: "" };
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const btnText = document.getElementById('theme-btn-text');
+            
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                html.classList.add('light');
+                btnText.innerText = "🌙 Dark Mode";
+            } else {
+                html.classList.remove('light');
+                html.classList.add('dark');
+                btnText.innerText = "☀️ Light Mode";
+            }
+            
+            if (currentCategory) {
+                selectCategory(currentCategory);
+            }
+        }
+
+        function revealForm() {
+            document.getElementById('start-btn-container').classList.add('hidden');
+            const form = document.getElementById('user-form');
+            form.classList.remove('hidden');
+            form.classList.add('fade-in');
+        }
+
+        function goToStep2() {
+            userData.name = document.getElementById('input-name').value.trim();
+            userData.phone = document.getElementById('input-phone').value.trim();
+            userData.gender = document.getElementById('input-gender').value;
+            userData.email = document.getElementById('input-email').value.trim();
+
+            if(!userData.name || !userData.phone || !userData.gender || !userData.email) {
+                alert("Please complete all personal details before proceeding.");
+                return;
+            }
+
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-2').classList.remove('hidden');
+        }
+
+        function goToStep1() {
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-1').classList.remove('hidden');
+        }
+
+        function selectCategory(category) {
+            currentCategory = category;
+            const isDark = document.documentElement.classList.contains('dark');
+            
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove(
+                    'border-neutral-900', 'bg-neutral-900', 'text-white',
+                    'dark:border-neutral-100', 'dark:bg-neutral-100', 'dark:text-neutral-900'
+                );
+                btn.classList.add('border-neutral-200', 'bg-white/80', 'text-neutral-800', 'dark:border-neutral-800', 'dark:bg-neutral-900/80', 'dark:text-neutral-200');
+            });
+
+            const activeBtn = document.getElementById(`btn-${category}`);
+            activeBtn.classList.remove('border-neutral-200', 'bg-white/80', 'text-neutral-800', 'dark:border-neutral-800', 'dark:bg-neutral-900/80', 'dark:text-neutral-200');
+            
+            if (isDark) {
+                activeBtn.classList.add('dark:border-neutral-100', 'dark:bg-neutral-100', 'dark:text-neutral-900');
+            } else {
+                activeBtn.classList.add('border-neutral-900', 'bg-neutral-900', 'text-white');
+            }
+
+            const checkboxList = document.getElementById('checkbox-list');
+            checkboxList.innerHTML = ""; 
+
+            issueDatabase[category].forEach((issue, index) => {
+                const wrapper = document.createElement('label');
+                wrapper.className = "flex items-start space-x-3 p-3.5 border border-neutral-200 dark:border-neutral-800 bg-white/90 dark:bg-neutral-900/90 rounded-none cursor-pointer hover:bg-neutral-50 dark:hover:bg-neutral-800/50 transition-colors text-sm font-light select-none";
+                
+                wrapper.innerHTML = `
+                    <input type="checkbox" name="sub_issue" value="${issue}" class="mt-0.5 accent-neutral-900 dark:accent-neutral-100 h-4 w-4 rounded-none border-neutral-300 dark:border-neutral-700">
+                    <span class="text-neutral-600 dark:text-neutral-300 leading-tight">${issue}</span>
+                `;
+                checkboxList.appendChild(wrapper);
+            });
+
+            document.getElementById('sub-issue-title').innerText = `${category} Specific Issues`;
+            document.getElementById('sub-issues-container').classList.remove('hidden');
+            document.getElementById('submit-btn').classList.remove('hidden');
+            
+            document.getElementById('sub-issues-container').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function submitAssessment() {
+            const checkedBoxes = document.querySelectorAll('input[name="sub_issue"]:checked');
+            let selectedIssues = [];
+            checkedBoxes.forEach(cb => selectedIssues.push(cb.value));
+
+            const customIssue = document.getElementById('custom-issue-input').value.trim();
+            if(customIssue !== "") {
+                selectedIssues.push(`Custom Note: "${customIssue}"`);
+            }
+
+            if(selectedIssues.length === 0) {
+                alert("Please select at least one issue or type your specific concern below.");
+                return;
+            }
+
+            document.getElementById('result-name').innerText = userData.name;
+            document.getElementById('result-category').innerText = currentCategory;
+
+            const resultsList = document.getElementById('result-issues-list');
+            resultsList.innerHTML = ""; 
+
+            selectedIssues.forEach(issue => {
+                const li = document.createElement('li');
+                li.innerText = issue;
+                resultsList.appendChild(li);
+            });
+
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-3').classList.remove('hidden');
+        }
+
+        function resetAssessment() {
+            document.getElementById('input-name').value = "";
+            document.getElementById('input-phone').value = "";
+            document.getElementById('input-gender').value = "";
+            document.getElementById('input-email').value = "";
+            document.getElementById('custom-issue-input').value = "";
+
+            document.getElementById('sub-issues-container').classList.add('hidden');
+            document.getElementById('submit-btn').classList.add('hidden');
+            
+            document.getElementById('start-btn-container').classList.remove('hidden');
+            document.getElementById('user-form').classList.add('hidden');
+
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove(
+                    'border-neutral-900', 'bg-neutral-900', 'text-white',
+                    'dark:border-neutral-100', 'dark:bg-neutral-100', 'dark:text-neutral-900'
+                );
+                btn.classList.add('border-neutral-200', 'bg-white', 'text-neutral-800', 'dark:border-neutral-800', 'dark:bg-neutral-900', 'dark:text-neutral-200');
+            });
+
+            currentCategory = "";
+
+            document.getElementById('step-3').classList.add('hidden');
+            document.getElementById('step-1').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
